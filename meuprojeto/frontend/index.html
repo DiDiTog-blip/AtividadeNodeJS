@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Algoritmo Literário</title>
+  <link rel="stylesheet" href="src/App.css">
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+    
+    function App(){
+      const [activePage, setActivePage] = useState('crud');
+
+      const menuItems = [
+        { id: 'crud', label: 'Gerenciamento de Livros' },
+        { id: 'quem-somos', label: 'Quem Somos' },
+        { id: 'catalogo', label: 'Catálogo de Livros' },
+        { id: 'eventos', label: 'Eventos/Cursos' },
+        { id: 'contato', label: 'Contato' },
+      ];
+      
+      function renderContent(){
+        switch (activePage) {
+          case 'crud':
+            return(
+              <>
+                <h1>Gerenciamento de Livros (CRUD)</h1>
+                <p>Aqui você poderá cadastrar, editar, listar e excluir livros.</p>
+              </>
+            );
+          case 'quem-somos':
+            return(
+              <>
+                <h1>Quem Somos</h1>
+                <p>Somos uma equipe apaixonada por livros e tecnologia, dedicados a oferecer o melhor serviço de biblioteca online para você.</p>
+              </>
+            );
+          case 'catalogo':
+            return (
+              <>
+                <h1>Catálogo de Livros</h1>
+                <p>Explore nosso acervo com muitas opções para todos os gostos e idades.</p>
+              </>
+            );
+          case 'eventos':
+            return (
+              <>
+                <h1>Eventos/Cursos</h1>
+                <p>Confira nossas próximas palestras, cursos e eventos literários.</p>
+              </>
+            );
+          case 'contato':
+            return (
+              <>
+                <h1>Contato</h1>
+                <p>Entre em contato conosco para dúvidas, sugestões ou parcerias.</p>
+              </>
+            );
+          default:
+            return <p>Página não encontrada.</p>;
+        }
+      }
+
+      return (
+        <>
+          <header>
+            <nav aria-label="Menu principal">
+              {menuItems.map((item) => (
+                <button
+                  key={item.id}
+                  className={activePage === item.id ? 'active' : ''}
+                  onClick={() => setActivePage(item.id)}
+                  aria-current={activePage === item.id ? 'page' : undefined}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </header>
+          <main>
+            {renderContent()}
+          </main>
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+
